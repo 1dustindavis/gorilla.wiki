@@ -1,3 +1,4 @@
+# Getting Started
 To use Gorilla, you will need a basic web server and a Windows device(only tested on Win10 x64)
 
 ## On Your Web Server
