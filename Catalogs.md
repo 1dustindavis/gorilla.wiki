@@ -54,4 +54,5 @@ ChefClient:
 * `installer_item_hash` is required and should be a sha256 hash of the file located at `installer_item_location`.
 * `installer_item_location` is required and should be the path to the package, relative to the `url` provided in the configuration file.
 * `version` is compared to the currently installed version to determine if it needs to be installed.
+* `uninstall_method` is needed for `managed_uninstalls` in a manifest.
 * `dependencies` is an optional array of package names that should be installed before this package.
