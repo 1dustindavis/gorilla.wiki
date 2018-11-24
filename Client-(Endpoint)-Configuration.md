@@ -1,5 +1,7 @@
 ### Configuration
 
+The configuration file should either be in the default location (`C:\ProgramData\gorilla\config.yaml`) or passed to the binary like this `--config C:\path\to\config.yaml`.
+
 ```yaml
 ---
 url: https://YourWebServer/gorilla/
