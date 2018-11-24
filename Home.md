@@ -9,7 +9,7 @@ To search this wiki use the "Search" field in the GitHub navigation bar above. T
 
 A basic Gorilla server is simply a web server. You do not need the Gorilla binary installed on the server.  You can set up a Gorilla server on any platform that supports a web server. You can use Linux, Windows or even a NAS appliance as a Gorilla server.  You are simply setting up a filesystem on a web server for clients to access.
 
-Your web server will need to host at least one catalog, manifest, and package (example [catalog](https://github.com/1dustindavis/gorilla/blob/master/examples/example_catalog.yaml) [manifest](https://github.com/1dustindavis/gorilla/blob/master/examples/example_manifest.yaml)).
+Your web server will need to host at least one catalog, manifest, and package (example [catalog](https://github.com/1dustindavis/gorilla/blob/master/examples/example_catalog.yaml) here and example [manifest](https://github.com/1dustindavis/gorilla/blob/master/examples/example_manifest.yaml) here).
 
 #### A Computer to administer your Gorilla server
 
