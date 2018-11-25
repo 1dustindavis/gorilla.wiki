@@ -1,0 +1,1 @@
+Discussion of Gorilla happens on the [MacAdmins Slack](https://macadmins.herokuapp.com/), which you can join at the link. Please use the #gorilla channel. 
