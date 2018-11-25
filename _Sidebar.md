@@ -4,3 +4,6 @@
 * [[Client Configuration]]
 * [[Catalogs]]
 * [[Manifests]]
+
+### Gorilla Community
+* [Community](Slack)
