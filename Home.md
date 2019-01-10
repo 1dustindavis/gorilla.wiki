@@ -4,7 +4,7 @@
 
 Gorilla uses any basic web server to host content for clients to download. Any web server that responds to https requests should work.
 
-Your web server will need to host at least one catalog, manifest, and package (example [catalog](https://github.com/1dustindavis/gorilla/blob/master/examples/example_catalog.yaml) here and example [manifest](https://github.com/1dustindavis/gorilla/blob/master/examples/example_manifest.yaml) here).
+Your web server will need to host at least one catalog, manifest, and package (example [catalog](https://github.com/1dustindavis/gorilla/blob/master/examples/example_catalog.yaml) and example [manifest](https://github.com/1dustindavis/gorilla/blob/master/examples/example_manifest.yaml)).
 
 
 #### Windows Clients
