@@ -1,5 +1,6 @@
-### Manifests
-A manifest can include managed_installs, managed_uninstalls, managed_updates, or additional manifests. Manifests are in yaml format and must include the name of the manifest:
+A manifest can include managed_installs, managed_uninstalls, managed_updates, or additional manifests. Catalogs can also be assigned via manifests.
+
+Manifests are in yaml format and must include the name of the manifest:
 
 ```yaml
 ---
@@ -14,4 +15,6 @@ managed_updates:
 included_manifests:
   - printers
   - internal
+catalogs:
+  - production
 ```
