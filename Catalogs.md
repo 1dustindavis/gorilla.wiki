@@ -1,59 +1,169 @@
-### Catalogs
-A catalog contains details on all available packages. Catalogs are in yaml format with each package represented by the package name with a nested object containing the package details:
+A catalog contains details on all available packages. These details tell gorilla how to install or uninstall an item and how to determine if it is already installed or up-to-date
 
+Catalogs are in yaml format with each package reperesented by the package name with a nested object containing the package details.
+
+## Supported Keys
+* `dependencies` is an optional array of package names that should be installed before this package.
+* `display_name` should be a human-readable name, and match the Display name of registry items.
+* `version` is compared to the currently installed version to determine if it needs to be installed (currently only support the registry)
+
+#### Status Checks
+File Checks
+```yaml
+check:
+  file:
+  - path: C:\example.exe
+    version: 1.2.3
+    hash: 
+```
+
+* `path` is a path to a file that must exist for the item to be considered installed.
+* `version` is the version of the file that can be found by looking at the "Details" tab of the file's properties window.
+* `hash` is an optional sha256 of the item that is expected at `install_check_path`.
+
+Script Checks
+```yaml
+check:
+  script: |
+    $message = "hello world!"
+    echo $message
+    exit 0
+```
+
+* `script` is a PowerShell code block that will be executed to determine if the package should be installed. Any non-zero exit code will be considered installed. Non-zero exit means that gorilla does not need to install the item.
+
+Registry Checks
+```yaml
+check:
+  registry:
+    name: Example App
+    version: 1.2.3
+```
+
+* `name` is the `DisplayName` of the item, exactly as it appears in the registry under `HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\`.
+* `version` is the `DisplayVersion` of the item, exactly as it appears in the registry under `HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\`.
+
+#### Installer
+```yaml
+installer:
+  arguments:
+     - /L=1033
+     - /S
+  hash: ce6c93417489d6c1f205422a4a9e8d5181d1ac24b6bcae3bd68ec225efdab12e
+  location: packages/apps/example_installer.exe
+  type: exe
+```
+
+* `arguments` is an optional list of arguments to pass to the installer. Currently only supported by exe installers.
+* `hash` is a **required** sha256 hash of the file located at `location`.
+* `location` is **required** and should be the path to the package, relative to the `url` provided in the configuration file.
+* `type` is **required** type of installer located at `location` and can be `nupkg`, `msi`, `exe`, or `ps1`.
+
+#### Uninstaller
+```yaml
+uninstaller:
+  arguments:
+     - /S
+     - /noreboot
+  hash: f3b4bb8bc7d47036674c1ed04713c720530f180e08da786fbcaf34c18be18dca
+  location: packages/apps/example_uninstaller.exe
+  type: exe
+```
+
+* `arguments` similar to `installer: arguments`, but used when the item is configured as a `managed_uninstall`.
+* `hash` similar to `installer: hash`, but used when the item is configured as a `managed_uninstall`.
+* `location` similar to `installer: location`, but used when the item is configured as a `managed_uninstall`.
+* `type` similar to `installer: type`, but used when the item is configured as a `managed_uninstall`.
+
+## Example Catalog
 ```yaml
 ---
 GoogleChrome:
   display_name: Google Chrome
-  installer_item_location: packages/google-chrome/GoogleChrome.68.0.3440.106.nupkg
-  installer_item_hash: ce9c44417489d6c1f205422a4b9e8d5181d1ac24b6dcae3bd68ec315efdeb18b
+  check:
+    registry:
+      name: Google Chrome
+      version: 68.0.3440.106
+  installer:
+    hash: ce9c44417489d6c1f205422a4b9e8d5181d1ac24b6dcae3bd68ec315efdeb18b
+    location: packages/google-chrome/GoogleChrome.68.0.3440.106.nupkg
+    type: nupkg
   version: 68.0.3440.106
 
 ColorPrinter:
-  display_name: Color Printer
-  installer_item_hash: a8b4ff8bc7d77036644c1ed04713c550550f180e08da786fbca784818b918dac
-  installer_item_location: packages/colorprinter.1.0.nupkg
-  version: 1.0
   dependencies: Canon-Drivers
+  display_name: Color Printer
+  installer:
+    hash: a8b4ff8bc7d77036644c1ed04713c550550f180e08da786fbca784818b918dac
+    location: packages/colorprinter.1.0.nupkg
+    type: nupkg
+  version: 1.0
 
 CanonDrivers:
   display_name: Canon Printer Drivers
-  installer_item_hash: ca784818b91850f180e08da786ac1ed04713c5a8b4ff8bc7d77036644dac505aec
-  installer_item_location: packages/Canon-Drivers.1.0.nupkg
+  installer:
+    hash: ca784818b91850f180e08da786ac1ed04713c5a8b4ff8bc7d77036644dac505aec
+    location: packages/Canon-Drivers.1.0.nupkg
+    type: nupkg
   version: 1.0
 
 Chocolatey:
   display_name: Chocolatey
-  install_check_path: C:\ProgramData\chocolatey\bin\choco.exe
-  installer_item_location: packages/chocolatey/chocolateyInstall.ps1
-  installer_item_hash: 38cf17a230dbe53efc49f63bbc9931296b5cea84f45ac6528ce60767fe370230
+  check:
+    file:
+      - path: C:\ProgramData\chocolatey\bin\choco.exe
+        hash: bd82a10e75c5be624d916557b3d711a867d40bedd7b9e4be862eadb74f622e37
+  installer:
+    location: packages/chocolatey/chocolateyInstall.ps1
+    hash: 38cf17a230dbe53efc49f63bbc9931296b5cea84f45ac6528ce60767fe370230
+    type: ps1
   version: 1.0
 
 ChefClient:
   display_name: Chef Client
-  install_check_script: |
-    $latest = "14.3.37"
-    $current = C:\opscode\chef\bin\chef-client.bat --version
-    $current = $current.Split(" ")[1]
-    $upToDate = [System.Version]$current -ge [System.Version]$latest
-    If ($upToDate) {
-      exit 1
-    } Else {
-      exit 0
-    }
-  installer_item_location: packages/chef-client/chef-client-14.3.37-1-x64.msi
-  installer_item_hash: f5ef8c31898592824751ec2252fe317c0f667db25ac40452710c8ccf35a1b28d
+  check:
+    script: |
+      $latest = "14.3.37"
+      $chefPath = "C:\opscode\chef\bin\chef-client.bat"
+      If (![System.IO.File]::Exists($chefPath)) {
+        exit 0
+      }
+      $current = C:\opscode\chef\bin\chef-client.bat --version
+      $current = $current.Split(" ")[1]
+      $upToDate = [System.Version]$current -ge [System.Version]$latest
+      If ($upToDate) {
+        exit 1
+      } Else {
+        exit 0
+      }
+  installer:
+    location: packages/chef-client/chef-client-14.3.37-1-x64.msi
+    hash: f5ef8c31898592824751ec2252fe317c0f667db25ac40452710c8ccf35a1b28d
+    type: msi
+  uninstaller:
+    location: packages/chef-client/chef-client-14.3.37-1-x64.msi
+    hash: f5ef8c31898592824751ec2252fe317c0f667db25ac40452710c8ccf35a1b28d
+    type: msi
   version: 14.3.37
-  uninstall_method: msi
 
+vlc:
+  display_name: VLC
+  check:
+    file:
+      - path: C:\Program Files (x86)\VideoLAN\VLC\vlc.exe
+        version: 3.0.3
+  installer:
+    location: packages/apps/vlc/vlc-3.0.3-win32.exe
+    hash: 65bf42b15a05b13197e4dd6cdf181e39f30d47feb2cb6cc929db21cd634cd36f
+    arguments: 
+     - /L=1033
+     - /S
+    type: exe
+  uninstaller:
+    location: packages/apps/vlc/vlc-3.0.3-uninstall.exe
+    hash: 676dcb69da99728feb8af3231e863dbb9639dc09f409749a74dd5c08dc2fb809
+    arguments: 
+     - /S
+    type: exe
+  version: 3.0.3
 ```
-
-* `display_name` should be a human-readable name, and match the Display name of registry items.
-* `install_check_path` is a path to a file that must exist for the item to be considered installed. If this option is not provided, Gorilla will default to using the registry.
-* `install_check_script` is a PowerShell code block that will be executed to determine if the package should be installed. Any non-zero exit code will be considered installed. If this option is not provided, Gorilla will default to using the registry.
-* `installer_item_hash` is required and should be a sha256 hash of the file located at `installer_item_location`.
-* `installer_item_location` is required and should be the path to the package, relative to the `url` provided in the configuration file.
-* `version` is compared to the currently installed version to determine if it needs to be installed.
-* `uninstall_method` is needed for `managed_uninstalls` in a manifest.
-   * `msi`, `choco`, and `script` are valid options
-* `dependencies` is an optional array of package names that should be installed before this package.
