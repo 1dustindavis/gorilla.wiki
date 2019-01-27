@@ -1,12 +1,6 @@
 # Getting Started
 
-To use Gorilla, you just need some Windows clients and a web server.
-
-## Windows Clients
-
-These are the devices where you want to install and manage applications. Gorilla is typically installed as a service or scheduled task to run every 60-120 minutes.
-
-The current packaged release can be downloaded here: https://github.com/1dustindavis/gorilla/releases
+To use Gorilla, you just need a web server and some Windows clients.
 
 ## Web Server
 
@@ -25,3 +19,17 @@ Your web server will need to host at least one catalog, manifest, and package st
     ├── *.exe
     └── *.ps1
 ```
+
+## Windows Clients
+
+These are the devices where you want to install and manage applications.
+
+The current packaged release can be downloaded here: https://github.com/1dustindavis/gorilla/releases
+
+#### Running Gorilla
+
+Gorilla must run as an administrator. In production, it would probably be ran as a scheduled task or service, but for testing you can open a PowerShell or CMD window as an administrator and run C:\path\to\gorilla.exe.
+
+Run `gorilla.exe -help` displays a help message with available arguments
+
+Logs are written to C:\ProgramData\gorilla\gorilla.log
