@@ -1,4 +1,4 @@
-A manifest can include managed_installs, managed_uninstalls, managed_updates, or additional manifests. Catalogs can also be assigned via manifests.
+A manifest can include managed_installs, managed_uninstalls, managed_updates, additional manifests, or catalogs.
 
 Manifests are in yaml format and must include the name of the manifest:
 
