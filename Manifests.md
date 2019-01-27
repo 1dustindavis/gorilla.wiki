@@ -1,4 +1,4 @@
-A manifest can include managed_installs, managed_uninstalls, managed_updates, additional manifests, or catalogs.
+A manifest can include managed_installs, managed_uninstalls, managed_updates, additional manifests, or [catalogs](https://github.com/1dustindavis/gorilla/wiki/Catalogs).
 
 Manifests are in yaml format and must include the name of the manifest:
 
