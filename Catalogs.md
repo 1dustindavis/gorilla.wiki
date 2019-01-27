@@ -1,6 +1,6 @@
 A catalog contains details on all available packages. These details tell gorilla how to install or uninstall an item and how to determine if it is already installed or up-to-date
 
-Catalogs are in yaml format with each package reperesented by the package name with a nested object containing the package details.
+Catalogs are in yaml format and each package is reperesented by the package name with a nested object containing the package details.
 
 ## Supported Keys
 * `dependencies` is an optional array of package names that should be installed before this package.
