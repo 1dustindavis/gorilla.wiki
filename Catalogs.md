@@ -2,6 +2,13 @@ A catalog contains details on all available packages. These details tell gorilla
 
 Catalogs are in yaml format and each package is reperesented by the package name with a nested object containing the package details.
 
+* [Supported Keys](#supported-keys)
+  * [Status Checks](#status-checks)
+  * [Installers](#installers)
+  * [Uninstallers](#uninstallers)
+* [Example Catalog](#example-catalog)
+
+
 ## Supported Keys
 * `dependencies` is an optional array of package names that should be installed before this package.
 * `display_name` should be a human-readable name, and match the Display name of registry items.
@@ -43,7 +50,7 @@ check:
 * `name` is the `DisplayName` of the item, exactly as it appears in the registry under `HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\`.
 * `version` is the `DisplayVersion` of the item, exactly as it appears in the registry under `HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\`.
 
-### Installer
+### Installers
 ```yaml
 installer:
   arguments:
@@ -59,7 +66,7 @@ installer:
 * `location` is **required** and should be the path to the package, relative to the `url` provided in the configuration file.
 * `type` is **required** type of installer located at `location` and can be `nupkg`, `msi`, `exe`, or `ps1`.
 
-### Uninstaller
+### Uninstallers
 ```yaml
 uninstaller:
   arguments:
