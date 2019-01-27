@@ -10,11 +10,17 @@ Catalogs are in yaml format and each package is reperesented by the package name
 
 
 # Supported Keys
-* `dependencies` is an optional array of package names that should be installed before this package.
-* `display_name` should be a human-readable name, and match the Display name of registry items.
-* `version` is compared to the currently installed version to determine if it needs to be installed (currently only support the registry)
+```yaml
+dependencies: example_dep
+display_name: Example App
+version: 1.2.3
+```
 
-## Status Checks
+* `dependencies` is an optional array of package names that should be installed before this package.
+* `display_name` should be a human-readable name, but is not currently used.
+* `version` should be the version of the application, but is not currently used.
+
+### Status Checks
 File Checks
 ```yaml
 check:
@@ -50,7 +56,7 @@ check:
 * `name` is the `DisplayName` of the item, exactly as it appears in the registry under `HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\`.
 * `version` is the `DisplayVersion` of the item, exactly as it appears in the registry under `HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\`.
 
-## Installers
+### Installers
 ```yaml
 installer:
   arguments:
@@ -66,7 +72,7 @@ installer:
 * `location` is **required** and should be the path to the package, relative to the `url` provided in the configuration file.
 * `type` is **required** type of installer located at `location` and can be `nupkg`, `msi`, `exe`, or `ps1`.
 
-## Uninstallers
+### Uninstallers
 ```yaml
 uninstaller:
   arguments:
