@@ -1,4 +1,3 @@
-# Client Configuration
 The configuration file is in yaml format and defaults to `%ProgramData%/gorilla/config.yaml`, but alternatively may be passed like this: `gorilla.exe -config <path to config>`.
 
 ```yaml
