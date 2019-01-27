@@ -7,7 +7,7 @@ Catalogs are in yaml format and each package is reperesented by the package name
 * `display_name` should be a human-readable name, and match the Display name of registry items.
 * `version` is compared to the currently installed version to determine if it needs to be installed (currently only support the registry)
 
-#### Status Checks
+### Status Checks
 File Checks
 ```yaml
 check:
@@ -43,7 +43,7 @@ check:
 * `name` is the `DisplayName` of the item, exactly as it appears in the registry under `HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\`.
 * `version` is the `DisplayVersion` of the item, exactly as it appears in the registry under `HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\`.
 
-#### Installer
+### Installer
 ```yaml
 installer:
   arguments:
@@ -59,7 +59,7 @@ installer:
 * `location` is **required** and should be the path to the package, relative to the `url` provided in the configuration file.
 * `type` is **required** type of installer located at `location` and can be `nupkg`, `msi`, `exe`, or `ps1`.
 
-#### Uninstaller
+### Uninstaller
 ```yaml
 uninstaller:
   arguments:
