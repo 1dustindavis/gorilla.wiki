@@ -7,7 +7,7 @@ manifest: example
 catalogs: 
   - alpha
   - beta
-cachepath: C:/gorilla/cache
+app_data_path: C:/gorilla/cache
 auth_user: GorillaRepoUser
 auth_pass: pizzaisyummy
 tls_auth: true
