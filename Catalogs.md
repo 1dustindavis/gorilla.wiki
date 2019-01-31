@@ -114,7 +114,8 @@ GoogleChrome:
   version: 68.0.3440.106
 
 ColorPrinter:
-  dependencies: Canon-Drivers
+  dependencies:
+    - Canon-Drivers
   display_name: Color Printer
   installer:
     hash: a8b4ff8bc7d77036644c1ed04713c550550f180e08da786fbca784818b918dac
