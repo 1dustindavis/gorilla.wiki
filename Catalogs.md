@@ -34,6 +34,15 @@ check:
 * `version` is the version of the file that can be found by looking at the "Details" tab of the file's properties window.
 * `hash` is an optional sha256 of the item that is expected at `install_check_path`.
 
+You can get the hash of a file with Powershell. See below for an example.
+
+```
+PS C:\> Get-FileHash $pshome\powershell.exe | Format-List
+Algorithm : SHA256
+Hash      : 6A785ADC0263238DAB3EB37F4C185C8FBA7FEB5D425D034CA9864F1BE1C1B473
+Path      : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+```
+
 Script Checks
 ```yaml
 check:
