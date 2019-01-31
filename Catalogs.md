@@ -11,7 +11,8 @@ Catalogs are in yaml format and each package is reperesented by the package name
 
 # Supported Keys
 ```yaml
-dependencies: example_dep
+dependencies:
+  - example_dep
 display_name: Example App
 version: 1.2.3
 ```
