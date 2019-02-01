@@ -18,7 +18,7 @@ Chocolatey:
   version: 1.0
 ```
 
-Optionally you may went to pass the SHA256 hash of the choco binary, but you may find yourself in an endless loop if you download a version of chocolatey that is higher than the version you are checking against.
+Optionally you may want to pass the SHA256 hash of the choco binary, but you may find yourself in an endless loop if you download a version of chocolatey that is higher than the version you are checking against.
 
 ```
   check:
