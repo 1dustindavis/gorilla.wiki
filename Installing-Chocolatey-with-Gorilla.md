@@ -26,3 +26,23 @@ Optionally you may want to pass the version of the choco binary. Gorilla will no
       - path: C:\ProgramData\chocolatey\choco.exe
         version: 0.10.11.0
 ```
+
+Some applications may also require extensions within chocolatey (Ex: Google Chrome). You may want to allow Gorilla to install this as well.
+
+```
+ChocolateyCoreExtension:
+  dependencies:
+    - Chocolatey
+  display_name: Chocolatey Core Exension
+  check:
+    file:
+      - path: C:\ProgramData\chocolatey\extensions\chocolatey-core\chocolatey-core.psm1
+        hash: 376E6EDA567DDDD6AA70CFC9EC5380CE0EB1383BE83C2FBDC87F6FC79252E4E8
+  installer:
+    hash: ed7a281f45a61150df0e1414651bca8501004c56deb43439c075f1ba58aff70a
+    location: packages/chocolatey/extensions/core/chocolatey-core.extension.1.3.3.nupkg
+    type: nupkg
+  version: 1.3.3
+```
+
+With extensions, you will more than likely want to use the SHA256 hash of the `.psm1` file as your source of truth.
