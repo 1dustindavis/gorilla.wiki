@@ -18,11 +18,11 @@ Chocolatey:
   version: 1.0
 ```
 
-Optionally you may want to pass the SHA256 hash of the choco binary, but you may find yourself in an endless loop if you download a version of chocolatey that is higher than the version you are checking against.
+Optionally you may want to pass the version of the choco binary. Gorilla will not re-install the software if a newer version is already installed
 
 ```
   check:
     file:
       - path: C:\ProgramData\chocolatey\choco.exe
-        hash: 56DE89FF2B4712B7515D333189782E4C3FC3EBCF9F4BABEC7D1D0DC586F7826D
+        version: 0.10.11.0
 ```
