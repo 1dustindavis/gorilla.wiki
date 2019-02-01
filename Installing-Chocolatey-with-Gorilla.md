@@ -27,6 +27,7 @@ Optionally you may want to pass the version of the choco binary. Gorilla will no
         version: 0.10.11.0
 ```
 
+# Chocolatey Extensions
 Some applications may also require extensions within chocolatey (Ex: Google Chrome). You may want to allow Gorilla to install this as well.
 
 ```
