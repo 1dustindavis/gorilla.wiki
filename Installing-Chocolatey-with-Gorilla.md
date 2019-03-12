@@ -34,7 +34,7 @@ Some applications may also require extensions within chocolatey (Ex: Google Chro
 ChocolateyCoreExtension:
   dependencies:
     - Chocolatey
-  display_name: Chocolatey Core Exension
+  display_name: Chocolatey Core Extension
   check:
     file:
       - path: C:\ProgramData\chocolatey\extensions\chocolatey-core\chocolatey-core.psm1
