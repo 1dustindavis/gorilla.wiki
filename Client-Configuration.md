@@ -17,8 +17,9 @@ tls_server_cert: c:/certs/server.pem
 ```
 
 ## Required Keys
-* `url` is the path on your server that contains the directories for manifests, catalogs, and packages.
-* `manifest` is the primary manifest that is assigned to this machine.
+* `url` is the path on your server that contains the directories for global manifests, catalogs, and packages.
+* `manifest` is the primary manifest that is assigned to this machine. It must be formatted as a URL. For example `file://ProgramData/Gorilla/manifest.yaml` would point to `C:\ProgramFiles\Gorilla\manifest.yaml`. If the manifest is on a remote server than `http(s)://server/manifests/manifest.yaml` is sufficient.
+   
 
 ## Optional Keys
 * `catalogs` is an array of catalogs that are assigned to this machine. If you do not provide a catalog in the config, you must have one in a manifest.
