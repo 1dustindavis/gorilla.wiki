@@ -17,7 +17,7 @@ tls_server_cert: c:/certs/server.pem
 ```
 
 ## Required Keys
-* `url` is the path on your server that contains the directories for global manifests, catalogs, and packages.
+* `url` is the path on your server that contains the directories for global manifests, catalogs, and packages. A local file repo can be used by specifying a `file://` protocol (Example: `url: file://C:/ProgramData/gorilla/local/`)
 * `manifest` is the primary manifest that is assigned to this machine.    
 
 ## Optional Keys
