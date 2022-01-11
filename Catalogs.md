@@ -1,4 +1,6 @@
-A catalog contains details on all available packages. These details tell gorilla how to install or uninstall an item and how to determine if it is already installed or up-to-date
+A catalog contains details on all available packages. These details tell gorilla how to install or uninstall an item and how to determine if it is already installed or up-to-date.
+
+Each catalog should only contain a single instance of each unique item. If you need to support multiple versions of an item, you should give each version a unique name.
 
 Catalogs are in yaml format and each package is reperesented by the package name with a nested object containing the package details.
 
