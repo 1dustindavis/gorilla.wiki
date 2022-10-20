@@ -79,7 +79,7 @@ installer:
   type: exe
 ```
 
-* `arguments` is an optional list of arguments to pass to the installer. Currently only supported by exe installers.
+* `arguments` is an optional list of arguments to pass to the installer. Supported by msi and exe installers.
 * `hash` is a **required** sha256 hash of the file located at `location`.
 * `location` is **required** and should be the path to the package, relative to the `url` provided in the configuration file.
 * `type` is **required** type of installer located at `location` and can be `nupkg`, `msi`, `exe`, or `ps1`.
