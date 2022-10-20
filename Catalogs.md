@@ -30,14 +30,17 @@ File Checks
 ```yaml
 check:
   file:
-  - path: C:\example.exe
+  - path: C:\example1.exe
     version: 1.2.3
-    hash: 
+  - path: C:\example2.conf
+    hash: 6A785ADC0263238DAB3EB37F4C185C8FBA7FEB5D425D034CA9864F1BE1C1B473
 ```
 
 * `path` is a path to a file that must exist for the item to be considered installed.
-* `version` is the version of the file that can be found by looking at the "Details" tab of the file's properties window.
-* `hash` is an optional sha256 of the item that is expected at `install_check_path`.
+* `version` is an optional version of the file that can be found by looking at the "Details" tab of the file's properties window.
+* `hash` is an optional sha256 of the item that is expected at `path`.
+
+Multiple file paths can be used to determine if the item is considered installed, and the expected YAML format of the `file` key is a sequence of mappings.
 
 You can get the hash of a file with Powershell. See below for an example.
 
