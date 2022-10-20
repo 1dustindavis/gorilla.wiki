@@ -8,6 +8,8 @@ Catalogs are in yaml format and each package is reperesented by the package name
   * [Status Checks](#status-checks)
   * [Installers](#installers)
   * [Uninstallers](#uninstallers)
+  * [Preinstall Scripts](#preinstall-scripts)
+  * [Postinstall Scripts](#postinstall-scripts)
 * [Example Catalog](#example-catalog)
 
 
