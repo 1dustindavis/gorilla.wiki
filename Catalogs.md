@@ -100,6 +100,22 @@ uninstaller:
 * `location` similar to `installer: location`, but used when the item is configured as a `managed_uninstall`.
 * `type` similar to `installer: type`, but used when the item is configured as a `managed_uninstall`.
 
+### Preinstall Scripts
+```yaml
+preinstall_script: |
+    $message = "this preinstall script is executed before package installation command"
+    echo $message
+  ```
+* `preinstall_script` is a PowerShell code block that will be executed prior to package installation. Any non-zero exit code will be result in the termination of the package installation.
+
+### Postinstall Scripts
+```yaml
+postinstall_script: |
+    $message = "this postinstall script is executed after package installation command"
+    echo $message
+  ```
+* `postinstall_script` is a PowerShell code block that will be executed post package installation. This script will be executed regardless of the exit code of the package installation.
+
 # Example Catalog
 ```yaml
 ---
