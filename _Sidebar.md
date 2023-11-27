@@ -4,3 +4,4 @@
 * [Manifests](https://github.com/1dustindavis/gorilla/wiki/Manifests)
 * [Community](https://github.com/1dustindavis/gorilla/wiki/Community)
 * [Installing Chocolatey with Gorilla](https://github.com/1dustindavis/gorilla/wiki/Installing-Chocolatey-with-Gorilla)
+* [Production ready Gorilla repo in AWS with Terraform](https://github.com/rodchristiansen/terraform-aws-gorilla-repo)
