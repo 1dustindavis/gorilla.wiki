@@ -2,12 +2,13 @@ A catalog contains details on all available packages. These details tell gorilla
 
 Each catalog should only contain a single instance of each unique item. If you need to support multiple versions of an item, you should give each version a unique name.
 
-Catalogs are in yaml format and each package is reperesented by the package name with a nested object containing the package details.
+Catalogs are in yaml format and each package is represented by the package name with a nested object containing the package details.
 
 * [Supported Keys](#supported-keys)
   * [Status Checks](#status-checks)
   * [Installers](#installers)
   * [Uninstallers](#uninstallers)
+  * [nupkg package id resolution](#nupkg-package-id-resolution)
   * [Preinstall Scripts](#preinstall-scripts)
   * [Postinstall Scripts](#postinstall-scripts)
 * [Example Catalog](#example-catalog)
@@ -23,7 +24,7 @@ version: 1.2.3
 
 * `dependencies` is an optional array of package names that should be installed before this package.
 * `display_name` should be a human-readable name, but is not currently used.
-* `version` should be the version of the application, but is not currently used.
+* `version` should be the version of the application. For `nupkg` installs/uninstalls it is used to help resolve the package id.
 
 ### Status Checks
 File Checks
@@ -81,12 +82,14 @@ installer:
      - /S
   hash: ce6c93417489d6c1f205422a4a9e8d5181d1ac24b6bcae3bd68ec225efdab12e
   location: packages/apps/example_installer.exe
+  package_id: ExamplePackage
   type: exe
 ```
 
 * `arguments` is an optional list of arguments to pass to the installer. Supported by msi and exe installers.
 * `hash` is a **required** sha256 hash of the file located at `location`.
 * `location` is **required** and should be the path to the package, relative to the `url` provided in the configuration file.
+* `package_id` is optional, and only used for `nupkg`. It is recommended to avoid ambiguous package id detection.
 * `type` is **required** type of installer located at `location` and can be `nupkg`, `msi`, `exe`, or `ps1`.
 
 ### Uninstallers
@@ -97,28 +100,41 @@ uninstaller:
      - /noreboot
   hash: f3b4bb8bc7d47036674c1ed04713c720530f180e08da786fbcaf34c18be18dca
   location: packages/apps/example_uninstaller.exe
+  package_id: ExamplePackage
   type: exe
 ```
 
 * `arguments` similar to `installer: arguments`, but used when the item is configured as a `managed_uninstall`.
 * `hash` similar to `installer: hash`, but used when the item is configured as a `managed_uninstall`.
 * `location` similar to `installer: location`, but used when the item is configured as a `managed_uninstall`.
+* `package_id` similar to `installer: package_id`, but used when the item is configured as a `managed_uninstall`.
 * `type` similar to `installer: type`, but used when the item is configured as a `managed_uninstall`.
+
+### nupkg package id resolution
+
+For `nupkg` items, set `package_id` explicitly when possible.
+
+If `package_id` is not provided, Gorilla auto-detects using:
+
+* `choco list --id-only`
+* `--version=<catalog version>` when `version` is present
+
+If auto-detection returns multiple ids or no id, Gorilla logs a warning and skips the item.
 
 ### Preinstall Scripts
 ```yaml
 preinstall_script: |
-    $message = "this preinstall script is executed before package installation command"
-    echo $message
-  ```
+  $message = "this preinstall script is executed before package installation command"
+  echo $message
+```
 * `preinstall_script` is a PowerShell code block that will be executed prior to package installation. Any non-zero exit code will be result in the termination of the package installation.
 
 ### Postinstall Scripts
 ```yaml
 postinstall_script: |
-    $message = "this postinstall script is executed after package installation command"
-    echo $message
-  ```
+  $message = "this postinstall script is executed after package installation command"
+  echo $message
+```
 * `postinstall_script` is a PowerShell code block that will be executed post package installation. This script will be executed regardless of the exit code of the package installation.
 
 # Example Catalog
@@ -133,6 +149,7 @@ GoogleChrome:
   installer:
     hash: ce9c44417489d6c1f205422a4b9e8d5181d1ac24b6dcae3bd68ec315efdeb18b
     location: packages/google-chrome/GoogleChrome.68.0.3440.106.nupkg
+    package_id: GoogleChrome
     type: nupkg
   version: 68.0.3440.106
 
@@ -143,6 +160,7 @@ ColorPrinter:
   installer:
     hash: a8b4ff8bc7d77036644c1ed04713c550550f180e08da786fbca784818b918dac
     location: packages/colorprinter.1.0.nupkg
+    package_id: colorprinter
     type: nupkg
   version: 1.0
 
@@ -151,6 +169,7 @@ CanonDrivers:
   installer:
     hash: ca784818b91850f180e08da786ac1ed04713c5a8b4ff8bc7d77036644dac505aec
     location: packages/Canon-Drivers.1.0.nupkg
+    package_id: Canon-Drivers
     type: nupkg
   version: 1.0
 
