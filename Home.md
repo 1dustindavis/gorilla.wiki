@@ -28,5 +28,5 @@ Run `gorilla.exe -help` displays a help message with available arguments
 
 Logs are written to C:\ProgramData\gorilla\gorilla.log
 
-## Repo Management
-If you manage Gorilla repo metadata locally, see [Repo Admin Mode](https://github.com/1dustindavis/gorilla/wiki/Repo-Admin-Mode) for `-build` / `-import` usage.
+## Repo Admin Tools
+For tools to help with repo administration, see [Repo Admin Tools](https://github.com/1dustindavis/gorilla/wiki/Repo-Admin-Tools), which includes `-build` / `-import` usage.
