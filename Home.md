@@ -26,7 +26,7 @@ Gorilla must run as an administrator. In production, it would probably be ran as
 
 Run `gorilla.exe -help` displays a help message with available arguments
 
-Logs are written to %ProgramData%\gorilla\gorilla.log and a json report is written to %ProgramData%\gorilla\GorillaReport.json
+Logs are written to `%ProgramData%\gorilla\gorilla.log` and a json report is written to `%ProgramData%\gorilla\GorillaReport.json`
 
 ## Repo Admin Tools
 For tools to help with repo administration, see [Repo Admin Tools](https://github.com/1dustindavis/gorilla/wiki/Repo-Admin-Tools), which includes `-build` / `-import` usage.
