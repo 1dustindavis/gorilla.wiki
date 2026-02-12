@@ -1,4 +1,4 @@
-# Repo Admin Mode
+# Repo Admin Tools
 
 Gorilla includes repo admin arguments for maintaining catalog files from local package metadata.
 
