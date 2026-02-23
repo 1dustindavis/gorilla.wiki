@@ -28,11 +28,3 @@ catalogs:
 * `optional_installs` is an array of items that are made available for on-demand install/remove via service commands and App Catalog UI.
 * `included_manifests` is an array of additional manifests that should be processed (in order) after this one.
 * `catalogs` is an array of [catalogs](https://github.com/1dustindavis/gorilla/wiki/Catalogs) that will be used (in order) to determine how to install software
-
-Notes on `optional_installs`:
-
-* Items are merged from all processed manifests (including included and local manifests), deduplicated, and sorted.
-* These items are returned by `-S ListOptionalInstalls`.
-* Optional install actions can be triggered with:
-  * `-S InstallItem:<itemName>`
-  * `-S RemoveItem:<itemName>`
