@@ -1,3 +1,6 @@
+<img width="900" height="538" alt="image" src="https://github.com/user-attachments/assets/5defc532-6d4e-4961-8c90-3b4648e3c650" />
+
+# App Catalog
 App Catalog is Gorilla's pre-release Windows UI app for on-demand software actions.
 
 ## Current scope
@@ -26,7 +29,5 @@ Add-AppxPackage -Path .\Gorilla.UI.App.SelfSigned.msix -ForceUpdateFromAnyVersio
 ```
 
 ## Notes
-
-* The app display name is **App Catalog**.
 * This UI is pre-release and protocol/details may change.
-* If service is unavailable, the app can still show cached optional install data.
+* The app relies on the Gorilla windows service.
