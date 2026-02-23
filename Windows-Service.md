@@ -1,9 +1,5 @@
 # Windows Service
 
-This page covers running Gorilla as a long-lived Windows Service process and interacting with it through service commands.
-
-## What it does
-
 When Gorilla runs in service mode, it:
 
 * Executes normal managed install/update processing on a schedule.
