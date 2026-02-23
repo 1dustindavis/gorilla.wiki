@@ -1,6 +1,6 @@
-# Gorilla Windows Server
+# Gorilla Windows Service
 
-This page covers running Gorilla as a long-lived Windows service ("server" process) and interacting with it through service commands.
+This page covers running Gorilla as a long-lived Windows Service process and interacting with it through service commands.
 
 ## What it does
 
