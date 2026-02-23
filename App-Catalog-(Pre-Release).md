@@ -1,5 +1,3 @@
-# App Catalog (Pre-Release)
-
 App Catalog is Gorilla's pre-release Windows UI app for on-demand software actions.
 
 ## Current scope
