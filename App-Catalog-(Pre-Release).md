@@ -1,4 +1,4 @@
-<img width="900" height="538" alt="image" src="https://github.com/user-attachments/assets/5defc532-6d4e-4961-8c90-3b4648e3c650" />
+<img width="800" height="748" alt="image" src="https://github.com/user-attachments/assets/5defc532-6d4e-4961-8c90-3b4648e3c650" />
 
 # App Catalog
 App Catalog is Gorilla's pre-release Windows UI app for on-demand software actions.
