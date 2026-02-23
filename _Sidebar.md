@@ -1,6 +1,6 @@
 * [Getting Started](https://github.com/1dustindavis/gorilla/wiki)
 * [Client Configuration](https://github.com/1dustindavis/gorilla/wiki/Client-Configuration)
-* [Gorilla Windows Service](https://github.com/1dustindavis/gorilla/wiki/Gorilla-Windows-Service)
+* [Windows Service](https://github.com/1dustindavis/gorilla/wiki/Windows-Service)
 * [Catalogs](https://github.com/1dustindavis/gorilla/wiki/Catalogs)
 * [Manifests](https://github.com/1dustindavis/gorilla/wiki/Manifests)
 * [App Catalog (Pre-Release)](https://github.com/1dustindavis/gorilla/wiki/App-Catalog-(Pre-Release))

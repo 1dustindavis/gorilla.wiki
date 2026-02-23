@@ -23,7 +23,7 @@ These are the devices where you want to install and manage applications. They ju
 
 Useful references:
 
-* [Gorilla Windows Service](https://github.com/1dustindavis/gorilla/wiki/Gorilla-Windows-Service)
+* [Windows Service](https://github.com/1dustindavis/gorilla/wiki/Windows-Service)
 * [Manifests](https://github.com/1dustindavis/gorilla/wiki/Manifests)
 * [App Catalog (Pre-Release)](https://github.com/1dustindavis/gorilla/wiki/App-Catalog-(Pre-Release))
 

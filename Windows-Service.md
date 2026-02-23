@@ -1,4 +1,4 @@
-# Gorilla Windows Service
+# Windows Service
 
 This page covers running Gorilla as a long-lived Windows Service process and interacting with it through service commands.
 
