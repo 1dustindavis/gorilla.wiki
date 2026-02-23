@@ -1,5 +1,3 @@
-# Windows Service
-
 When Gorilla runs in service mode, it:
 
 * Executes normal managed install/update processing on a schedule.
