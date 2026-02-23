@@ -8,7 +8,7 @@ App Catalog is Gorilla's pre-release Windows UI app for on-demand software actio
 Current pre-release behavior:
 
 * Lists optional installs from Gorilla service (`ListOptionalInstalls`).
-* Supports install and remove actions for optional items.
+* Supports install for optional items (remove coming soon).
 * Streams and displays operation status updates.
 * Uses cache-first startup, then refreshes from service.
 
