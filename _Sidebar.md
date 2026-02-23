@@ -7,4 +7,3 @@
 * [Repo Admin Tools](https://github.com/1dustindavis/gorilla/wiki/Repo-Admin-Tools)
 * [Community](https://github.com/1dustindavis/gorilla/wiki/Community)
 * [Installing Chocolatey with Gorilla](https://github.com/1dustindavis/gorilla/wiki/Installing-Chocolatey-with-Gorilla)
-* [Build a Production ready repo in AWS](https://github.com/rodchristiansen/terraform-aws-gorilla-repo)
