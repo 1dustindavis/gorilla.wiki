@@ -8,6 +8,7 @@ Catalogs are in yaml format and each package is represented by the package name 
   * [Status Checks](#status-checks)
   * [Installers](#installers)
   * [Uninstallers](#uninstallers)
+  * [AppX/MSIX Status Checks](#appxmsix-status-checks)
   * [nupkg package id resolution](#nupkg-package-id-resolution)
   * [Preinstall Scripts](#preinstall-scripts)
   * [Postinstall Scripts](#postinstall-scripts)
@@ -74,6 +75,17 @@ check:
 * `name` is the `DisplayName` of the item, exactly as it appears in the registry under `HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\`.
 * `version` is the `DisplayVersion` of the item, exactly as it appears in the registry under `HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\`.
 
+AppX/MSIX Status Checks
+```yaml
+check:
+  appx:
+    name: com.tinyspeck.slackdesktop
+    version: 4.49.81.0
+```
+
+* `name` is the `DisplayName` of the AppX package, as it appears from `Get-AppxProvisionedPackage -Online`.
+* `version` is the expected version string of the AppX package.
+
 ### Installers
 ```yaml
 installer:
@@ -86,11 +98,11 @@ installer:
   type: exe
 ```
 
-* `arguments` is an optional list of arguments to pass to the installer. Supported by msi and exe installers.
+* `arguments` is an optional list of arguments to pass to the installer. Supported by msi, exe, and msix installers.
 * `hash` is a **required** sha256 hash of the file located at `location`.
 * `location` is **required** and should be the path to the package, relative to the `url` provided in the configuration file.
 * `package_id` is optional, and only used for `nupkg`. It is recommended to avoid ambiguous package id detection.
-* `type` is **required** type of installer located at `location` and can be `nupkg`, `msi`, `exe`, or `ps1`.
+* `type` is **required** type of installer located at `location` and can be `nupkg`, `msi`, `exe`, `ps1`, or `msix`.
 
 ### Uninstallers
 ```yaml
@@ -109,6 +121,8 @@ uninstaller:
 * `location` similar to `installer: location`, but used when the item is configured as a `managed_uninstall`.
 * `package_id` similar to `installer: package_id`, but used when the item is configured as a `managed_uninstall`.
 * `type` similar to `installer: type`, but used when the item is configured as a `managed_uninstall`.
+
+For `msix` type, only `type: msix` is required in the uninstaller block — `location` and `hash` are not needed, since uninstall uses the package name from `check.appx.name`.
 
 ### nupkg package id resolution
 
@@ -232,4 +246,18 @@ vlc:
      - /S
     type: exe
   version: 3.0.3
+
+Slack:
+  display_name: Slack
+  check:
+    appx:
+      name: com.tinyspeck.slackdesktop
+      version: 4.49.81.0
+  installer:
+    location: packages/apps/slack/Slack-4.49.81.0.msix
+    hash: a1b2c3d4e5f6...
+    type: msix
+  uninstaller:
+    type: msix
+  version: 4.49.81.0
 ```
