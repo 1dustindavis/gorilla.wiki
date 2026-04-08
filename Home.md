@@ -15,7 +15,8 @@ Your web server will need to host at least one catalog, manifest, and package st
     ├── *.nupkg
     ├── *.msi
     ├── *.exe
-    └── *.ps1
+    ├── *.ps1
+    └── *.msix
 ```
 
 ## Windows Clients
