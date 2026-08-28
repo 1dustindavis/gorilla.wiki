@@ -18,15 +18,13 @@ Current pre-release behavior:
 * Manifest with `optional_installs`.
 * Matching UI app package from Gorilla releases:
   * `Gorilla.UI.App.SelfSigned.msix`
-  * `Gorilla.UI.App.SelfSigned.cer`
 
-## Install (self-signed test package)
+## Install
 
 Run in an elevated PowerShell prompt:
 
 ```powershell
-Import-Certificate -FilePath .\Gorilla.UI.App.SelfSigned.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
-Add-AppxPackage -Path .\Gorilla.UI.App.SelfSigned.msix -ForceUpdateFromAnyVersion
+Add-AppxPackage -Path .\Gorilla.UI.App.msix -ForceUpdateFromAnyVersion
 ```
 
 ## Notes
