@@ -21,7 +21,7 @@ Current pre-release behavior:
 
 ## Install
 
-Run in an elevated PowerShell prompt:
+Run in a PowerShell prompt:
 
 ```powershell
 Add-AppxPackage -Path .\Gorilla.UI.App.msix -ForceUpdateFromAnyVersion
