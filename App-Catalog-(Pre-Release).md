@@ -17,7 +17,7 @@ Current pre-release behavior:
 * Windows device with Gorilla service installed/running.
 * Manifest with `optional_installs`.
 * Matching UI app package from Gorilla releases:
-  * `Gorilla.UI.App.SelfSigned.msix`
+  * `Gorilla.UI.App.msix`
 
 ## Install
 
